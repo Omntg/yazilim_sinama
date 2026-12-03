@@ -21,10 +21,12 @@ Mikrofon kaydı → Google konuşma tanıma → BERT duygu analizi ve BART konu 
 
 ## Dosyalar
 
+Ana masaüstü uygulaması ve eğitim betiği kök dizinde, bağımsız ses ve metin denemeleri `experiments/` dizininde yer alır. Betikleri repo kökünden çalıştırın.
+
 - [final_yazilim_sinama.py](final_yazilim_sinama.py) masaüstü arayüzünü ve analiz akışını içerir.
 - [ai_model.py](ai_model.py) MP3 kayıtlarını WAV parçalarına ayırır, ses özniteliklerini çıkarır ve MLP modelini eğitir.
 - [tahmin_ayri.py](tahmin_ayri.py) konuşmacı tahminini ayrı bir arayüz eylemi olarak sunan sürümdür.
-- [dosya_ile_tahmin.py](dosya_ile_tahmin.py) kayıtlı bir ses dosyası üzerinde konuşmacı tahminini dener.
+- [dosya_ile_tahmin.py](experiments/dosya_ile_tahmin.py) kayıtlı bir ses dosyası üzerinde konuşmacı tahminini dener.
 
 ## Uygulama çıktıları
 
