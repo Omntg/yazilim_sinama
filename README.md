@@ -26,6 +26,15 @@ Mikrofon kaydı → Google konuşma tanıma → BERT duygu analizi ve BART konu 
 - [tahmin_ayri.py](tahmin_ayri.py) konuşmacı tahminini ayrı bir arayüz eylemi olarak sunan sürümdür.
 - [dosya_ile_tahmin.py](dosya_ile_tahmin.py) kayıtlı bir ses dosyası üzerinde konuşmacı tahminini dener.
 
+## Uygulama çıktıları
+
+| Arayüz | Gösterilen sonuç |
+| --- | --- |
+| Konuşma analizi | Transkript, kelime sayısı, tahmin edilen konuşmacı ve metin sınıflandırma skorları |
+| Ses analizi | Dalga biçimi sinyalin zamana göre değişimini, histogram genlik dağılımını, spektrogram frekansların zamana göre dağılımını gösterir. |
+
+Bu çıktılar mikrofon kaydı sırasında [masaüstü uygulamasında](final_yazilim_sinama.py) oluşturulur. Depoda kayıtlı bir analiz oturumu bulunmuyor.
+
 ## Yerel çalıştırma
 
 Python ortamına PyQt5, SpeechRecognition, PyAudio, sounddevice, librosa, NumPy, Matplotlib, Transformers, PyTorch, scikit-learn ve joblib gerekir. Modeli yeniden eğitmek için etiketli konuşmacı kayıtları, pydub ve FFmpeg de gerekir.
