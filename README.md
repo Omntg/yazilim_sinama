@@ -18,7 +18,13 @@ flowchart LR
 
 Metin hattı transkripti ve sınıflandırma skorlarını üretir. Ses hattı, MFCC özniteliklerinden konuşmacı tahmini yapar. Dalga biçimi, histogram ve spektrogram ayrı bir arayüz eyleminden açılır.
 
-## Nasıl çalışıyor?
+## Kayıt ve analiz ne zaman çalışır?
+
+- **Konuşmayı Kaydet** seçildiğinde uygulama mikrofondan bir konuşma alır. Google konuşma tanıma yanıtından transkript gelir. Aynı işlemde metinden kelime sayısı, konu ve duygu skorları çıkarılır. Ses kaydı, önceden eğitilmiş MLP’ye konuşmacı tahmini için verilir.
+- **Histogram Göster** seçildiğinde uygulama ayrı bir ses kaydı alır. Matplotlib, bu kaydın dalga biçimini, genlik dağılımını ve spektrogramını açar.
+- **Model eğitimi** ayrı çalışır. Etiketli kayıtlar değiştiğinde `ai_model.py` ile sınıflandırıcı yeniden eğitilebilir. Arayüz açılırken kayıtlı model ve etiket kodlayıcı yüklenir.
+
+### Analiz bileşenleri
 
 | Bileşen | İşlev |
 | --- | --- |
