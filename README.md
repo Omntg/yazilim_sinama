@@ -1,14 +1,22 @@
 # Türkçe Konuşma Analizi
 
-| Başlık | Açıklama |
-| --- | --- |
-| **Projenin amacı** | Türkçe bir konuşmanın içeriğini ve ses özelliklerini tek masaüstü arayüzünde incelemek. |
-| **Ne yapar?** | Mikrofon kaydından transkript, kelime sayısı, konu ve duygu sınıfları, konuşmacı tahmini ve ses grafikleri üretir. |
-| **Kullanılan teknolojiler** | Python, PyQt5, SpeechRecognition, librosa, scikit-learn, Hugging Face Transformers, Matplotlib |
+Mikrofondan alınan Türkçe konuşmayı üç açıdan inceleyen bir PyQt5 masaüstü uygulaması. Konuşmanın metnini, metindeki konu ve duygu skorlarını ve eğitimde yer alan konuşmacılar arasından modelin tahminini gösterir.
+
+**Teknolojiler** · Python · PyQt5 · SpeechRecognition · librosa · scikit-learn · Transformers · Matplotlib
 
 ## Mimari
 
-Mikrofon kaydı → Google konuşma tanıma → BERT duygu analizi ve BART konu sınıflandırması. Ses verisi ayrıca librosa ile özniteliklere dönüştürülür ve MLP sınıflandırıcısına verilir. PyQt5 iki akışın sonuçlarını aynı pencerede gösterir.
+```mermaid
+flowchart LR
+    mic["Mikrofon"] --> stt["Türkçe konuşma tanıma"]
+    mic --> mfcc["librosa · MFCC"]
+    stt --> nlp["BERT ve BART · metin analizi"]
+    mfcc --> mlp["MLP · konuşmacı tahmini"]
+    nlp --> ui["PyQt5 · sonuç ekranı"]
+    mlp --> ui
+```
+
+Metin hattı transkripti ve sınıflandırma skorlarını üretir. Ses hattı, MFCC özniteliklerinden konuşmacı tahmini yapar. Dalga biçimi, histogram ve spektrogram ayrı bir arayüz eyleminden açılır.
 
 ## Nasıl çalışıyor?
 
