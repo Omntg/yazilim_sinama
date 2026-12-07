@@ -1,0 +1,6 @@
+/API key.txt
+service_account.json
+serviceAccountKey.json
+.env
+.env.*
+!.env.example

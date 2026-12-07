@@ -1,18 +1,13 @@
-import os
+import google.auth
 import base64
 import requests
 from google.auth.transport.requests import Request
-from google.oauth2 import service_account
 from google.cloud import translate_v2 as translate
 from google.cloud import language_v1
 
-# Google Cloud Servis Hesabı JSON dosyasını ayarla
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "service_account.json"
-
 # Yetkilendirme belirteci oluşturma
 def get_access_token():
-    credentials = service_account.Credentials.from_service_account_file(
-        "service_account.json",
+    credentials, _ = google.auth.default(
         scopes=["https://www.googleapis.com/auth/cloud-platform"],
     )
     credentials.refresh(Request())

@@ -60,3 +60,7 @@ Masaüstü uygulaması başlangıçta `mlp_modelv2.pkl` ve `label_encoder.pkl` d
 ```bash
 python final_yazilim_sinama.py
 ```
+
+### Google Cloud deneyi
+
+`experiments/sesMetinDegisimi.py` Google Application Default Credentials (ADC) kullanır. Yerel geliştirmede `gcloud auth application-default login` ile oturum açın veya Git dışında saklanan kimlik bilgisi dosyasının yolunu `GOOGLE_APPLICATION_CREDENTIALS` ortam değişkenine verin.
